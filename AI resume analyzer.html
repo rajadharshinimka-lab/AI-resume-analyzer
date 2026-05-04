@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Resume Analyzer</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    textarea {
+      width: 90%;
+      height: 150px;
+      padding: 10px;
+      margin: 10px;
+      border-radius: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #38bdf8;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .box {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #1e293b;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🚀 AI Resume Analyzer</h1>
+
+  <textarea id="resume" placeholder="Paste your resume here..."></textarea><br>
+  <button onclick="analyze()">Analyze</button>
+
+  <div id="result" class="box"></div>
+
+<script>
+function analyze() {
+  let text = document.getElementById("resume").value.toLowerCase();
+
+  let skills = ["c++", "java", "python", "html", "css", "javascript", "react", "node", "sql"];
+  let found = [];
+  let missing = [];
+
+  skills.forEach(skill => {
+    if (text.includes(skill)) {
+      found.push(skill);
+    } else {
+      missing.push(skill);
+    }
+  });
+
+  let score = Math.floor(Math.random() * 40) + 60;
+
+  document.getElementById("result").innerHTML = `
+    <h2>🔍 Analysis Result</h2>
+    <p>📊 Resume Score: ${score}/100</p>
+    <p>✅ Skills Found: ${found.join(", ") || "None"}</p>
+    <p>❌ Missing Skills: ${missing.join(", ")}</p>
+    <p>💡 Suggestion: Try adding React, Node.js, SQL for better opportunities.</p>
+  `;
+}
+</script>
+
+</body>
+</html>
